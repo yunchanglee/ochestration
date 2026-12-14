@@ -1,0 +1,42 @@
+{
+  "production-safety-gate": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./examples/04_advanced/scripts/safety_gate.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "post-edit-test-runner": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PYTHONPATH=examples/sample_app pytest -q examples/sample_app/tests",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "session-audit-log": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "echo \"[$(date -Iseconds)] Antigravity session stopped\" >> /tmp/antigravity_audit.log",
+        "timeout": 3
+      }
+    ]
+  }
+}

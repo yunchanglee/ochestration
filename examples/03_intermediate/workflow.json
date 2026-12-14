@@ -1,0 +1,16 @@
+{
+  "name": "orderflow-parallel-review",
+  "description": "OrderFlow 코드베이스 병렬 보안/성능/버그 리뷰 워크플로",
+  "entry": "01_fanout_code_review.py",
+  "argsSchema": {
+    "type": "object",
+    "properties": {
+      "target_dir": {
+        "type": "string",
+        "description": "코드리뷰 대상 디렉토리 경로",
+        "default": "examples/sample_app/app"
+      }
+    },
+    "additionalProperties": false
+  }
+}
